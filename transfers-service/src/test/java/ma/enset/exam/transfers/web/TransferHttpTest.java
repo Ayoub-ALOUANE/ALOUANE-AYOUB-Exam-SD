@@ -19,6 +19,7 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -60,9 +61,8 @@ class TransferHttpTest {
         doNothing().when(beneficiaryCatalog).assertKnown(anyString());
         String id = create("200.00", SimulatedCoreBanking.SMALL_ACCOUNT, "INSTANTANE");
 
+        awaitStatus(id, "EXECUTED");
         mockMvc.perform(get("/queries/transfers/{id}", id))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("EXECUTED"))
                 .andExpect(jsonPath("$.type").value("INSTANTANE"));
     }
 
@@ -94,6 +94,23 @@ class TransferHttpTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(body("150.00", SimulatedCoreBanking.RICH_ACCOUNT, "NORMAL").replace("ben-1", "missing")))
                 .andExpect(status().isNotFound());
+    }
+
+    private void awaitStatus(String id, String expected) throws Exception {
+        String status = "";
+        for (int attempt = 0; attempt < 25; attempt++) {
+            String body = mockMvc.perform(get("/queries/transfers/{id}", id))
+                    .andExpect(status().isOk())
+                    .andReturn()
+                    .getResponse()
+                    .getContentAsString();
+            status = objectMapper.readTree(body).get("status").asText();
+            if (expected.equals(status)) {
+                return;
+            }
+            Thread.sleep(100);
+        }
+        assertThat(status).isEqualTo(expected);
     }
 
     private String create(String amount, String rib, String type) throws Exception {
