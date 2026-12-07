@@ -24,25 +24,26 @@ Repository : `ALOUANE-AYOUB-Exam-SD`
 
 ## Statut
 
-Bénéficiaires : implémenté et couvert par des tests automatisés. Les autres modules ne sont pas encore codés.
+Bénéficiaires, virements, passerelle, découverte, configuration et assistant sont implémentés. Le frontend React et Docker Compose sont ajoutés.
 
 ## Tests effectués
 
 - `RibChecksumTest`
 - `BeneficiaryAggregateTest` (création, RIB invalide, nom vide)
 - `BeneficiaryHttpIT` (création HTTP puis lecture via le query side)
+- Tests HTTP des virements et transitions
+- Tests contextuels Eureka, Config, Gateway et Chatbot
+- Build React/Vite réussi
+- Docker Compose validé avec `docker compose config`
 
 ## Reste à faire
 
-1. `transfers-service` (montant > 100 DH, solde simulé, transitions d'état).
-2. Branchement Axon Server.
-3. `discovery-service`, `gateway-service`, `config-service`.
-4. `chatbot-service` MCP, lecture seule.
-5. Frontend.
-6. Docker Compose et GitHub Actions.
-7. Sécurité (conception Keycloak/JWT + protection minimale de la passerelle).
-8. Rapport PDF et captures.
+1. Validation Docker runtime complète (images, démarrage Axon/PostgreSQL).
+2. GitHub Actions.
+3. Sécurité Keycloak/JWT réelle.
+4. Rapport PDF et captures.
+5. Authentification OAuth2/PKCE dans le frontend.
 
 ## Prochaine étape
 
-Implémenter l'aggregate des virements et ses tests de transitions.
+Valider les conteneurs démarrés, puis finaliser le rapport PDF.

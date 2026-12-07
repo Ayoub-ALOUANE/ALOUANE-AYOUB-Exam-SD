@@ -11,3 +11,20 @@ mvn verify
 ```
 
 La clé OpenAI ne doit pas être commitée. La fournir via `OPENAI_API_KEY` (voir `.env.example`) au moment du chatbot.
+
+## Démarrage
+
+```bash
+mvn verify
+cd frontend && npm install && npm run build
+docker compose config
+docker compose up --build
+```
+
+## URLs locales
+
+- Frontend : http://localhost:5173
+- Gateway : http://localhost:8080
+- Eureka : http://localhost:8761
+- Config : http://localhost:9999
+- Axon Server : http://localhost:8024

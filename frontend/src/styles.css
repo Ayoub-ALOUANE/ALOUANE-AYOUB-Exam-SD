@@ -1,0 +1,5 @@
+body { margin: 0; background: #f4f7fb; color: #172033; font-family: system-ui, sans-serif; }
+main { max-width: 900px; margin: 32px auto; padding: 24px; }
+h1 { color: #234e70; } section { background: white; border-radius: 12px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 16px #0001; }
+input { width: 70%; padding: 10px; } button { margin-left: 8px; padding: 10px 16px; }
+pre { white-space: pre-wrap; }
