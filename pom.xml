@@ -17,6 +17,7 @@
         <module>gateway-service</module>
         <module>beneficiaries-service</module>
         <module>transfers-service</module>
+        <module>chatbot-service</module>
     </modules>
 
     <properties>
