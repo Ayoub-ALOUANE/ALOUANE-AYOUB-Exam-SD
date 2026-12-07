@@ -1,0 +1,31 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.log
+
+# Local databases and secrets
+data/
+.env
+.env.*
+!.env.example
+*.pem
+*.jks
+
+# Frontend
+node_modules/
+dist/
+.angular/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports build scratch
+docs/build/
+*.aux
+*.out
+*.toc
